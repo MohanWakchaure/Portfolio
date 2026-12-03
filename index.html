@@ -77,6 +77,14 @@ ul,ol{margin:0;padding:0;list-style:none}
 .nav ul{display:flex;gap:1.9rem}
 .nav ul a{font-size:.92rem;color:var(--muted);text-decoration:none;transition:color .15s}
 .nav ul a:hover{color:var(--ink)}
+.nav-right{display:flex;align-items:center;gap:.5rem}
+.menu-btn{display:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.04);cursor:pointer;position:relative}
+.menu-btn span{position:absolute;left:13px;right:13px;height:1.5px;background:var(--ink);border-radius:2px;transition:transform .2s,top .2s}
+.menu-btn span:first-child{top:17px}
+.menu-btn span:last-child{top:25px}
+.nav.open .menu-btn span:first-child{top:21px;transform:rotate(45deg)}
+.nav.open .menu-btn span:last-child{top:21px;transform:rotate(-45deg)}
+.only-sm,.swipe-hint{display:none}
 
 /* BUTTONS */
 .btn{display:inline-flex;align-items:center;gap:.6rem;font:500 .92rem/1 var(--font);padding:.95rem 1.35rem;border-radius:999px;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .15s,background .15s,border-color .15s}
@@ -264,13 +272,57 @@ footer .wrap{display:flex;justify-content:space-between;gap:.5rem 2rem;flex-wrap
 @media (max-width:720px){
   .nav ul{display:none}
   .works{grid-template-columns:1fr}
-  .steps{grid-template-columns:1fr 1fr;align-items:stretch}
-  .step .pillar{height:3rem!important}
   .mix{grid-template-columns:1fr 1fr}
   .mix .reel{grid-column:1 / -1}
   .mix .cell{aspect-ratio:1/1}
   .strip{grid-template-columns:repeat(2,minmax(0,1fr))}
   .orb.hide-sm{display:none}
+  /* mobile menu */
+  .menu-btn{display:block;flex:none}
+  .brand,.btn{white-space:nowrap}
+  .nav .wrap{gap:.75rem}
+  .nav .btn-sm{padding:.7rem .95rem}
+  .nav .wrap{min-height:3.75rem}
+  .nav nav{position:absolute;left:-1rem;right:-1rem;top:100%}
+  .nav ul{display:grid;gap:0;background:var(--bg);box-shadow:0 20px 40px -20px rgba(0,0,0,.9);border-bottom:1px solid var(--line);padding:.25rem 1rem 1rem;
+    max-height:0;overflow:hidden;opacity:0;visibility:hidden;transition:max-height .25s,opacity .2s,visibility .25s}
+  .nav.open ul{max-height:24rem;opacity:1;visibility:visible}
+  .nav ul li{border-top:1px solid var(--line)}
+  .nav ul li:first-child{border-top:0}
+  .nav ul a{display:block;padding:.95rem .25rem;font-size:1.05rem;color:var(--ink)}
+  .only-sm{display:list-item}
+  .btn-sm{min-height:44px}
+  /* tighter sections */
+  .block{padding:3rem 0}
+  .hero{padding:1.75rem 0 2.25rem}
+  h2{font-size:1.85rem}
+  .featured{margin-top:1.75rem}
+  /* swipeable work cards */
+  .swipe-hint{display:block;margin-top:.75rem;font-size:.85rem;color:var(--faint)}
+  .works{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:86%;gap:1rem;
+    overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
+    margin:1rem -1rem 0;padding:0 1rem 1rem;scroll-padding-inline:1rem;scrollbar-width:none}
+  .works::-webkit-scrollbar{display:none}
+  .wcard{scroll-snap-align:start}
+  .wcard .screen{min-height:0}
+  /* steps: drop pillars, number the cards */
+  .steps{grid-template-columns:1fr;gap:.75rem;margin-top:1.75rem;counter-reset:st}
+  .step .pillar{display:none}
+  .step .note{margin:0;display:grid;grid-template-columns:auto 1fr;column-gap:.85rem;align-items:start}
+  .step .note::before{counter-increment:st;content:counter(st);grid-row:span 2;width:2rem;height:2rem;border-radius:50%;background:#2c4433;color:var(--sage);display:grid;place-items:center;font-weight:600;font-size:.9rem}
+  /* readable small text and comfortable taps */
+  .screen-bar span,.reach span,.label,.kind,.legend,.stats span,.tag,.ticker p{font-size:.8rem}
+  .reach a{display:inline-block;padding:.6rem 0;font-size:1rem}
+  .reel button{min-height:44px;min-width:44px;justify-content:center}
+  .faq details summary{min-height:52px}
+  .xp li{padding:1.25rem 0}
+  .xp h3{font-size:1.15rem}
+  .who{gap:1.75rem}
+  .blob-frame{max-width:280px}
+  .chips{gap:.45rem}
+  .chips li{font-size:.85rem}
+  .cta{padding:2.5rem 1.25rem}
+  .orb{animation:none}
   .orb{transform:scale(.55);opacity:.45}
   .hero .orb{top:auto!important;bottom:-40px}
   .portrait-stage{order:-1;max-width:300px}
@@ -278,7 +330,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:.5rem 2rem;flex-wrap
 }
 @media (max-width:480px){
   .reach{grid-template-columns:1fr}
-  .steps{grid-template-columns:1fr}
   .stats{grid-template-columns:1fr}
   .stats li,.stats li+li{padding:1.2rem 0 0;border-left:0;margin-top:1rem}
   .stats li+li{border-top:1px solid var(--line)}
@@ -323,17 +374,21 @@ footer .wrap{display:flex;justify-content:space-between;gap:.5rem 2rem;flex-wrap
   <div class="wrap">
     <a class="brand" href="#top">Mohan Wakchaure</a>
     <nav aria-label="Main">
-      <ul>
+      <ul id="site-menu">
         <li><a href="#work">Work</a></li>
         <li><a href="#how">How I build</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="#experience">Experience</a></li>
         <li><a href="#passion">Passion</a></li>
+        <li class="only-sm"><a href="#contact">Contact</a></li>
       </ul>
     </nav>
+    <div class="nav-right">
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu"><span></span><span></span></button>
     <a class="btn btn-sage btn-sm" href="mailto:mohanwakchaure1@gmail.com">Let's talk
       <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg>
     </a>
+    </div>
   </div>
 </header>
 
@@ -448,6 +503,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:.5rem 2rem;flex-wrap
       <p class="copy" style="margin-top:1rem;max-width:36rem">Client data is never shown on this page. The windows show how each system works.</p>
 
       <h3 class="group">At the law firm <span>· Jul 2026 to present</span></h3>
+      <p class="swipe-hint" aria-hidden="true">Swipe to see all 4 →</p>
       <div class="works">
 
         <article class="wcard">
@@ -521,6 +577,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:.5rem 2rem;flex-wrap
       </div>
 
       <h3 class="group">At Printo, as Data Analyst <span>· Mar to Jul 2026</span></h3>
+      <p class="swipe-hint" aria-hidden="true">Swipe to see all 4 →</p>
       <div class="works">
 
         <article class="wcard">
@@ -815,6 +872,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:.5rem 2rem;flex-wrap
 </footer>
 
 <script>
+(function(){
+  var nav = document.querySelector('.nav'), btn = nav.querySelector('.menu-btn');
+  function setOpen(o){ nav.classList.toggle('open', o); btn.setAttribute('aria-expanded', o); btn.setAttribute('aria-label', o ? 'Close menu' : 'Open menu'); }
+  btn.addEventListener('click', function(){ setOpen(!nav.classList.contains('open')); });
+  nav.querySelectorAll('#site-menu a').forEach(function(a){ a.addEventListener('click', function(){ setOpen(false); }); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') setOpen(false); });
+  document.addEventListener('click', function(e){ if (!nav.contains(e.target)) setOpen(false); });
+})();
 (function(){
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var reels = Array.prototype.slice.call(document.querySelectorAll('.reel'));
