@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light">
-<meta name="theme-color" content="#fafafa">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0d1611">
 <title>Mohan Wakchaure — AI &amp; Automation Engineer</title>
-<meta name="description" content="Mohan Wakchaure is an AI and automation engineer in Pune. He builds LLM workflows with guardrails, human review and audit trails, and ships them into daily production.">
+<meta name="description" content="Mohan Wakchaure is an AI and automation engineer in Pune who leads a team of 6 developers. He builds LLM workflows, integrations and internal systems with guardrails, human review and audit trails.">
 <meta property="og:title" content="Mohan Wakchaure — AI &amp; Automation Engineer">
-<meta property="og:description" content="AI tools that know when to ask a human. Production LLM workflows with guardrails, human review and audit trails.">
+<meta property="og:description" content="AI tools that know when to ask a human. Production LLM workflows, integrations and internal systems with guardrails, human review and audit trails.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mohanwakchaure.com/">
 <meta property="og:site_name" content="Mohan Wakchaure">
@@ -18,7 +18,7 @@
 <meta property="og:image:alt" content="Mohan Wakchaure, AI and automation engineer. I build AI that asks first.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Mohan Wakchaure — AI &amp; Automation Engineer">
-<meta name="twitter:description" content="AI tools that know when to ask a human. Production LLM workflows with guardrails, human review and audit trails.">
+<meta name="twitter:description" content="AI tools that know when to ask a human. Production LLM workflows, integrations and internal systems with guardrails, human review and audit trails.">
 <meta name="twitter:image" content="https://mohanwakchaure.com/assets/og-card.jpg">
 <link rel="canonical" href="https://mohanwakchaure.com/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -27,30 +27,51 @@
 <style>
 *,*::before,*::after{box-sizing:border-box}
 :root{
-  --bg:#fafafa;
-  --ink:#0e0e0e;
-  --muted:#656565;
-  --faint:#8a8a8a;
-  --line:#ececec;
-  --card:#ffffff;
-  --blue:#2b4bf2;
+  --bg:#0d1611;
+  --bg-2:#132019;
+  --panel:#18271f;
+  --panel-2:#1f3127;
+  --ink:#eef1e8;
+  --muted:#a7b3a5;
+  --faint:#76857a;
+  --line:rgba(214,230,205,.12);
+  --sage:#b5d49c;
+  --sage-deep:#5f8a5c;
+  --cream:#e8dcc2;
+  --amber:#e3b04b;
   --radius:22px;
   --font:'Inter',ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
 }
 html{scroll-behavior:smooth;scroll-padding-top:5rem;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:1rem;line-height:1.6;-webkit-font-smoothing:antialiased}
-img,video{display:block;max-width:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:1rem;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,video{display:block;max-width:100%;height:auto}
 a{color:inherit}
 p{margin:0}
-h1,h2,h3,h4{margin:0;font-weight:400;letter-spacing:-.03em}
-ul{margin:0;padding:0;list-style:none}
-:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:6px}
-.wrap{width:min(1120px,100% - 3rem);margin-inline:auto}
-.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:#fff;padding:.6rem 1rem;z-index:200;border-radius:0 0 8px 0}
+h1,h2,h3,h4{margin:0;font-weight:500;letter-spacing:-.03em}
+ul,ol{margin:0;padding:0;list-style:none}
+:focus-visible{outline:2px solid var(--sage);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1120px,100% - 2rem);margin-inline:auto;position:relative}
+.skip{position:absolute;left:-999px;top:0;background:var(--sage);color:var(--bg);padding:.6rem 1rem;z-index:200;border-radius:0 0 8px 0}
 .skip:focus{left:0}
 
+/* CLAY SPHERES: decoration only */
+.orbs{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.orb{position:absolute;border-radius:50%;width:var(--s);height:var(--s);
+  background:radial-gradient(circle at 32% 28%,#c3dcae 0%,#7fa66f 28%,#3f6644 62%,#1c3022 100%);
+  box-shadow:inset -8px -12px 24px rgba(0,0,0,.35),0 30px 50px -20px rgba(0,0,0,.6);
+  animation:float var(--d,9s) ease-in-out infinite alternate}
+.orb.c{background:radial-gradient(circle at 32% 28%,#f6eedb 0%,#d8c7a3 35%,#9a8a68 70%,#4f4632 100%)}
+.orb.dk{background:radial-gradient(circle at 32% 28%,#6f9466 0%,#355a3b 45%,#162619 100%);filter:blur(1.5px);opacity:.8}
+@keyframes float{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,-22px,0)}}
+
+/* PEDESTAL */
+.pedestal{position:relative;margin:-.4rem auto 0;width:86%;height:2.6rem;border-radius:50%;
+  background:radial-gradient(ellipse at 50% 35%,#3c5a43 0%,#22362a 60%,#132019 100%);
+  box-shadow:0 0 0 1px rgba(181,212,156,.18),0 0 60px 6px rgba(181,212,156,.22),0 24px 30px -10px rgba(0,0,0,.7)}
+.pedestal::after{content:"";position:absolute;left:8%;right:8%;top:22%;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--sage),transparent);opacity:.7}
+
 /* NAV */
-.nav{position:sticky;top:0;z-index:50;background:rgba(250,250,250,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{position:sticky;top:0;z-index:50;background:rgba(13,22,17,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;min-height:4.25rem}
 .brand{font-size:1.02rem;font-weight:500;letter-spacing:-.02em;text-decoration:none}
 .nav ul{display:flex;gap:1.9rem}
@@ -59,84 +80,77 @@ ul{margin:0;padding:0;list-style:none}
 
 /* BUTTONS */
 .btn{display:inline-flex;align-items:center;gap:.6rem;font:500 .92rem/1 var(--font);padding:.95rem 1.35rem;border-radius:999px;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .15s,background .15s,border-color .15s}
+.btn:hover{transform:translateY(-1px)}
 .btn svg{width:.95rem;height:.95rem;flex:none}
-.btn-dark{background:var(--ink);color:#fff}
-.btn-dark:hover{background:#2a2a2a}
-.btn-ghost{background:var(--card);color:var(--ink);border-color:var(--line)}
-.btn-ghost:hover{border-color:#cfcfcf}
-.btn-light{background:#fff;color:var(--ink)}
-.btn-light:hover{background:#e9e9e9}
-.btn-outline-light{background:transparent;color:#fff;border-color:#4a4a4a}
-.btn-outline-light:hover{border-color:#fff}
-.btn-sm{padding:.75rem 1.1rem;font-size:.88rem}
+.btn-sage{background:var(--sage);color:#102016}
+.btn-sage:hover{background:#c8e2b3}
+.btn-ghost{background:rgba(255,255,255,.04);color:var(--ink);border-color:var(--line)}
+.btn-ghost:hover{border-color:rgba(214,230,205,.35)}
+.btn-sm{padding:.72rem 1.1rem;font-size:.88rem}
 
 /* HERO */
-.hero{padding:clamp(2.5rem,6vw,4.5rem) 0 clamp(3rem,6vw,5rem)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(2rem,6vw,5rem);align-items:center}
-.tag{display:inline-flex;align-items:center;gap:.6rem;font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:1.6rem}
-.tag i{width:.45rem;height:.45rem;border-radius:50%;background:var(--blue)}
-h1{font-size:clamp(2.5rem,5vw,4.1rem);line-height:1.04;letter-spacing:-.04em;margin-bottom:1.5rem;max-width:14ch}
-.lede{font-size:1.1rem;color:var(--muted);max-width:32rem;margin-bottom:2rem}
+.hero{position:relative;padding:clamp(3rem,7vw,5.5rem) 0 clamp(2.5rem,5vw,4rem);
+  background:radial-gradient(ellipse 70% 60% at 70% 40%,rgba(127,166,111,.22),transparent 70%),radial-gradient(ellipse 50% 50% at 15% 80%,rgba(232,220,194,.07),transparent 70%)}
+.hero .wrap{z-index:1;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(2rem,6vw,4.5rem);align-items:center}
+.tag{display:inline-flex;align-items:center;gap:.6rem;font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;color:var(--sage);margin-bottom:1.5rem;padding:.45rem .85rem;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.03)}
+.tag i{width:.45rem;height:.45rem;border-radius:50%;background:var(--sage);box-shadow:0 0 10px var(--sage)}
+h1{font-size:clamp(2.6rem,5.6vw,4.6rem);line-height:1.02;letter-spacing:-.045em;margin-bottom:1.4rem}
+h1 em{font-style:normal;color:var(--sage)}
+.lede{font-size:1.1rem;color:var(--muted);max-width:33rem;margin-bottom:2rem}
 .actions{display:flex;flex-wrap:wrap;gap:.7rem}
-.portrait{margin:0;border-radius:26px;overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:0 30px 60px -40px rgba(0,0,0,.35);aspect-ratio:3/4;max-width:440px;justify-self:end;width:100%}
-.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.hero-meta{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;margin-top:2rem;font-size:.85rem;color:var(--faint)}
+.hero-meta b{color:var(--ink);font-weight:500}
+.portrait-stage{justify-self:end;width:100%;max-width:460px}
+.portrait{margin:0;position:relative;border-radius:32px;overflow:hidden;aspect-ratio:4/4.3;
+  border:1px solid rgba(181,212,156,.25);background:var(--panel);
+  box-shadow:0 40px 80px -40px rgba(0,0,0,.8),0 0 0 8px rgba(181,212,156,.05)}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.portrait figcaption{position:absolute;left:1rem;bottom:1rem;display:flex;align-items:center;gap:.55rem;padding:.55rem .9rem;border-radius:999px;background:rgba(13,22,17,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:.82rem;border:1px solid var(--line)}
+.portrait figcaption i{width:.5rem;height:.5rem;border-radius:50%;background:#7fdc8a;box-shadow:0 0 8px #7fdc8a}
 
 /* TICKER */
-.ticker{padding:2.25rem 0 clamp(3rem,6vw,5rem);text-align:center}
-.ticker p{font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-bottom:1.4rem}
+.ticker{padding:1.5rem 0 clamp(2.5rem,6vw,4.5rem);text-align:center}
+.ticker p{font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-bottom:1.3rem}
 .ticker-mask{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
 .ticker-track{display:flex;width:max-content;gap:3.5rem;animation:tick 34s linear infinite}
-.ticker-track span{font-size:1.15rem;letter-spacing:-.02em;color:#9a9a9a;white-space:nowrap}
+.ticker-track span{font-size:1.1rem;letter-spacing:-.02em;color:#8f9d90;white-space:nowrap}
 @keyframes tick{to{transform:translateX(calc(-50% - 1.75rem))}}
 
 /* SECTIONS */
-.block{padding:clamp(3rem,7vw,5.5rem) 0}
-.label{font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin-bottom:1.1rem}
-h2{font-size:clamp(1.9rem,3.6vw,2.8rem);line-height:1.1;letter-spacing:-.035em}
-.split{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(2rem,6vw,5rem);align-items:start}
-.split p+p{margin-top:1rem}
+.block{position:relative;padding:clamp(3.5rem,8vw,6rem) 0}
+.label{font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;color:var(--sage);margin-bottom:1rem}
+h2{font-size:clamp(1.9rem,3.8vw,3rem);line-height:1.08;letter-spacing:-.04em}
+.center{text-align:center}
+.center .copy{margin-inline:auto}
 .copy{color:var(--muted)}
+.split{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(2rem,6vw,5rem);align-items:start}
+.split .copy p+p{margin-top:1rem}
 
-.stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:clamp(2.5rem,5vw,4rem);border-top:1px solid var(--line)}
-.stats li{padding:1.5rem 1.25rem 0}
-.stats li+li{border-left:1px solid var(--line)}
-.stats li:first-child{padding-left:0}
-.stats b{display:block;font-size:clamp(1.9rem,3.2vw,2.6rem);font-weight:400;letter-spacing:-.04em;line-height:1.1}
-.stats span{display:block;margin-top:.4rem;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);line-height:1.4}
+/* SCREEN: a framed card that looks like an app window */
+.screen{position:relative;z-index:1;background:linear-gradient(180deg,var(--panel-2),var(--panel));border:1px solid rgba(214,230,205,.16);border-radius:18px;padding:0 0 1.1rem;
+  box-shadow:0 30px 60px -30px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.06)}
+.screen-bar{display:flex;align-items:center;gap:.4rem;padding:.75rem .95rem;border-bottom:1px solid var(--line);margin-bottom:1rem}
+.screen-bar i{width:.55rem;height:.55rem;border-radius:50%;background:#3b4f41}
+.screen-bar span{margin-left:.5rem;font-size:.74rem;color:var(--faint);letter-spacing:.02em}
+.screen ol{display:grid;gap:.5rem;padding:0 1rem}
+.screen li{display:flex;align-items:center;gap:.75rem;padding:.65rem .85rem;border-radius:11px;font-size:.9rem;border:1px solid var(--line);background:rgba(255,255,255,.025)}
+.screen li::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:#6b7a6f;flex:none}
+.screen li.ai{border-style:dashed}
+.screen li.ai::before{background:var(--amber)}
+.screen li.rule::before{background:#58c48d}
+.screen li.human{background:var(--sage);border-color:var(--sage);color:#102016;font-weight:500}
+.screen li.human::before{background:#102016}
+.legend{display:flex;flex-wrap:wrap;gap:.4rem 1.1rem;margin-top:1rem;font-size:.78rem;color:var(--faint)}
+.legend span{display:inline-flex;align-items:center;gap:.45rem}
+.legend i{width:.5rem;height:.5rem;border-radius:50%}
 
-.chips{display:flex;flex-wrap:wrap;gap:.6rem}
-.chips li{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:.5rem 1rem;font-size:.9rem;box-shadow:0 1px 2px rgba(0,0,0,.04)}
-
-/* EXPERIENCE */
-.xp{margin-top:2.5rem;border-top:1px solid var(--line)}
-.xp li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:.5rem clamp(2rem,6vw,5rem);padding:1.75rem 0;border-bottom:1px solid var(--line)}
-.xp time{font-size:.92rem;color:var(--faint)}
-.xp h3{font-size:1.3rem;letter-spacing:-.03em;line-height:1.25}
-.xp h3 span{color:var(--faint)}
-.xp p{color:var(--muted);margin-top:.5rem;max-width:40rem}
-.xp small{display:block;margin-top:.7rem;font-size:.82rem;color:var(--ink);font-weight:500}
-
-/* WORK */
-.work-list{margin-top:2.75rem;display:grid;gap:clamp(2.5rem,5vw,4rem)}
-.work{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(1.5rem,5vw,4rem);align-items:center}
-.flow{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(1.25rem,3vw,2rem);min-height:20rem;display:flex;flex-direction:column;justify-content:center;gap:.5rem;box-shadow:0 1px 2px rgba(0,0,0,.03)}
-.flow-title{font-size:.78rem;color:var(--faint);margin-bottom:.9rem}
-.flow ol{margin:0;padding:0;list-style:none;display:grid;gap:.15rem}
-.flow li{display:flex;align-items:center;gap:.8rem;padding:.7rem .9rem;border-radius:12px;font-size:.95rem;border:1px solid var(--line);background:#fcfcfc}
-.flow li+li{margin-top:.45rem}
-.flow li::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:#cfcfcf;flex:none}
-.flow li.ai{border-style:dashed}
-.flow li.ai::before{background:#d9a21b}
-.flow li.rule::before{background:#0f7b5f}
-.flow li.human{background:var(--blue);border-color:var(--blue);color:#fff}
-.flow li.human::before{background:#fff}
-.flow-note{margin-top:1rem;font-size:.78rem;color:var(--faint)}
-.work-info .kind{font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin-bottom:.9rem}
-.work-info h3{font-size:clamp(1.7rem,3vw,2.3rem);line-height:1.1;margin-bottom:.9rem}
-.work-info .where{color:var(--faint);font-size:.92rem;margin-bottom:.9rem}
-.work-info p.copy{margin-bottom:1rem}
-.stack{font-size:.85rem;font-weight:500;margin-bottom:1.4rem}
-details{border:1px solid var(--line);border-radius:14px;background:var(--card)}
+/* FEATURED */
+.featured{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(2rem,6vw,4.5rem);align-items:center;margin-top:2.75rem}
+.kind{font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-bottom:.8rem}
+.featured h3{font-size:clamp(1.9rem,3.6vw,2.7rem);line-height:1.05;margin-bottom:.8rem}
+.where{color:var(--faint);font-size:.92rem;margin-bottom:.9rem}
+.stack{font-size:.85rem;font-weight:500;color:var(--cream);margin:1rem 0 1.4rem}
+details{border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.025)}
 details summary{cursor:pointer;list-style:none;padding:.9rem 1.1rem;font-size:.92rem;font-weight:500;display:flex;justify-content:space-between;align-items:center;gap:1rem;border-radius:14px}
 details summary::-webkit-details-marker{display:none}
 details summary::after{content:"+";font-size:1.2rem;font-weight:300;color:var(--faint);transition:transform .2s}
@@ -144,22 +158,70 @@ details[open] summary::after{transform:rotate(45deg)}
 details .body{padding:0 1.1rem 1.1rem;color:var(--muted);font-size:.94rem}
 details .body ul{display:grid;gap:.55rem;list-style:disc;padding-left:1.1rem}
 
-.side{margin-top:2.5rem;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
-.side article{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.6rem}
-.side h3{font-size:1.25rem;letter-spacing:-.025em;margin-bottom:.5rem}
-.side p{color:var(--muted);font-size:.95rem}
-.side small{display:block;margin-top:1rem;font-size:.82rem;font-weight:500}
+/* HOW IT WORKS: rising steps */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;align-items:end;margin-top:3rem}
+.step{position:relative}
+.step .note{background:var(--cream);color:#1f241c;border-radius:14px;padding:1rem 1.05rem;font-size:.9rem;line-height:1.45;margin-bottom:.9rem;box-shadow:0 18px 30px -18px rgba(0,0,0,.8)}
+.step .note b{display:block;font-size:1rem;margin-bottom:.2rem}
+.step .pillar{border-radius:14px 14px 6px 6px;background:linear-gradient(180deg,#3d5c45,#1d2f23);border:1px solid rgba(181,212,156,.2);display:flex;align-items:flex-start;justify-content:center;padding-top:.9rem;font-size:1.6rem;font-weight:300;color:var(--sage);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.step:nth-child(1) .pillar{height:5rem}
+.step:nth-child(2) .pillar{height:8rem}
+.step:nth-child(3) .pillar{height:11rem}
+.step:nth-child(4) .pillar{height:14rem;background:linear-gradient(180deg,var(--sage-deep),#22382a);box-shadow:0 0 50px rgba(181,212,156,.25)}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:clamp(2.5rem,5vw,3.5rem);border-top:1px solid var(--line)}
+.stats li{padding:1.5rem 1.25rem 0}
+.stats li+li{border-left:1px solid var(--line)}
+.stats li:first-child{padding-left:0}
+.stats b{display:block;font-size:clamp(1.9rem,3.2vw,2.6rem);font-weight:400;letter-spacing:-.04em;line-height:1.1;color:var(--sage)}
+.stats span{display:block;margin-top:.4rem;font-size:.76rem;letter-spacing:.07em;text-transform:uppercase;color:var(--faint);line-height:1.4}
+
+/* WORK GRID */
+.group{font-size:1.05rem;font-weight:500;color:var(--sage);margin-top:3rem;padding-bottom:.9rem;border-bottom:1px solid var(--line)}
+.group span{color:var(--faint);font-weight:400}
+.works{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.5rem,4vw,3rem);margin-top:2rem}
+.wcard{display:flex;flex-direction:column}
+.wcard .screen{min-height:15.5rem}
+.wcard .screen li{font-size:.84rem;padding:.55rem .75rem}
+.wcard .pedestal{height:2rem;width:78%}
+.wcard h3{font-size:1.3rem;margin-top:1.4rem;line-height:1.2}
+.wcard .where{margin:.3rem 0 .6rem}
+.wcard p.copy{font-size:.94rem}
+.wcard .stack{margin:.8rem 0 0;font-size:.8rem}
+
+/* WHO AM I */
+.who{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(2rem,6vw,4.5rem);align-items:center}
+.blob-frame{position:relative;max-width:380px}
+.blob-frame img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 20%;border-radius:46% 54% 42% 58% / 38% 40% 60% 62%;border:1px solid rgba(181,212,156,.25);box-shadow:0 40px 70px -40px rgba(0,0,0,.9)}
+.badge{position:absolute;right:-.5rem;bottom:1.5rem;background:var(--cream);color:#1f241c;border-radius:16px;padding:.8rem 1rem;font-size:.85rem;line-height:1.35;box-shadow:0 20px 40px -20px rgba(0,0,0,.8)}
+.badge b{display:block;font-size:1.3rem;letter-spacing:-.03em}
+.who h2{margin-bottom:1.2rem}
+.who .copy p+p{margin-top:1rem}
+
+.chips{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:2rem}
+.chips li{background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:999px;padding:.45rem .95rem;font-size:.88rem;color:var(--ink)}
+
+/* EXPERIENCE */
+.xp{margin-top:2.5rem;border-top:1px solid var(--line)}
+.xp li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:.5rem clamp(2rem,6vw,5rem);padding:1.75rem 0;border-bottom:1px solid var(--line)}
+.xp time{font-size:.92rem;color:var(--faint)}
+.xp h3{font-size:1.3rem;letter-spacing:-.03em;line-height:1.25}
+.xp h3 span{color:var(--faint);font-weight:400}
+.xp p{color:var(--muted);margin-top:.5rem;max-width:40rem}
+.xp small{display:block;margin-top:.7rem;font-size:.82rem;color:var(--cream);font-weight:500}
 
 /* PASSION */
-.reel{position:relative;margin-top:2.75rem;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:#111;aspect-ratio:var(--ar,16/9)}
+.reel{position:relative;margin-top:2.75rem;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:#0a0f0c;aspect-ratio:var(--ar,16/9)}
 .reel video{width:100%;height:100%;object-fit:cover}
 .reel .ctrl{position:absolute;left:.85rem;bottom:.85rem;display:flex;gap:.5rem}
-.reel button{display:inline-flex;align-items:center;gap:.5rem;padding:.6rem .95rem;border-radius:999px;border:0;background:rgba(14,14,14,.72);color:#fff;font:500 .82rem/1 var(--font);cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.reel button:hover{background:rgba(14,14,14,.92)}
+.reel button{display:inline-flex;align-items:center;gap:.5rem;padding:.6rem .95rem;border-radius:999px;border:0;background:rgba(13,22,17,.75);color:#fff;font:500 .82rem/1 var(--font);cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.reel button:hover{background:rgba(13,22,17,.92)}
 .reel button svg{width:.85rem;height:.85rem;flex:none}
 .reel-hint{margin-top:.75rem;font-size:.82rem;color:var(--faint)}
-.cell{position:relative;margin:0;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:#111;min-height:0}
-.cell img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cell{position:relative;margin:0;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:#0a0f0c;min-height:0}
+.cell img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.cell:hover img{transform:scale(1.04)}
 .mix,.strip{display:grid;gap:1rem;margin-top:1rem}
 .mix{grid-template-columns:64fr 36fr 27fr;align-items:stretch}
 .mix .reel,.strip .reel{margin-top:0}
@@ -175,44 +237,58 @@ details .body ul{display:grid;gap:.55rem;list-style:disc;padding-left:1.1rem}
 .faq details .body{padding:0 1.25rem 1.25rem}
 
 /* CONTACT */
-.cta{background:var(--ink);color:#fff;border-radius:30px;padding:clamp(2rem,6vw,4.5rem)}
-.cta h2{font-size:clamp(2rem,4.4vw,3.4rem);max-width:18ch;margin-bottom:1.2rem}
-.cta p{color:#b9b9b9;max-width:34rem;margin-bottom:2rem}
-.cta .actions{margin-bottom:2.5rem}
-.reach{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem 2rem;border-top:1px solid #2b2b2b;padding-top:1.75rem}
-.reach span{display:block;font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;color:#8d8d8d;margin-bottom:.3rem}
-.reach a{text-decoration:none;border-bottom:1px solid #4a4a4a;overflow-wrap:anywhere}
-.reach a:hover{border-bottom-color:#fff}
-.cta :focus-visible{outline-color:#9db7ff}
+.cta{position:relative;overflow:hidden;border-radius:32px;padding:clamp(2.5rem,7vw,5rem) clamp(1.25rem,5vw,4rem);text-align:center;
+  background:radial-gradient(ellipse 60% 70% at 50% 100%,rgba(181,212,156,.25),transparent 70%),linear-gradient(180deg,var(--bg-2),#0f1b14);border:1px solid var(--line)}
+.cta .inner{position:relative;z-index:1}
+.cta h2{font-size:clamp(2.1rem,5vw,3.6rem);max-width:16ch;margin:0 auto 1.1rem}
+.cta p{color:var(--muted);max-width:34rem;margin:0 auto 2rem}
+.cta .actions{justify-content:center}
+.cta .pedestal{width:min(320px,70%);margin-top:2.5rem}
+.reach{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.5rem 2rem;border-top:1px solid var(--line);padding-top:1.75rem;margin-top:2.5rem;text-align:left}
+.reach span{display:block;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-bottom:.3rem}
+.reach a{text-decoration:none;border-bottom:1px solid rgba(214,230,205,.25);overflow-wrap:anywhere;font-size:.92rem}
+.reach a:hover{border-bottom-color:var(--sage)}
 footer{padding:2rem 0 2.5rem;color:var(--faint);font-size:.86rem}
 footer .wrap{display:flex;justify-content:space-between;gap:.5rem 2rem;flex-wrap:wrap}
 
 @media (max-width:960px){
-  .hero .wrap,.split,.work{grid-template-columns:1fr}
-  .portrait{justify-self:start;max-width:380px}
+  .hero .wrap,.split,.featured,.who{grid-template-columns:1fr}
+  .portrait-stage{justify-self:center;max-width:420px}
   .stats{grid-template-columns:1fr 1fr}
   .stats li:nth-child(3){padding-left:0;border-left:0}
   .stats li:nth-child(n+3){border-top:1px solid var(--line);margin-top:1.5rem}
   .xp li{grid-template-columns:1fr}
+  .reach{grid-template-columns:1fr 1fr}
+  .blob-frame{margin-inline:auto}
 }
 @media (max-width:720px){
   .nav ul{display:none}
-  .side{grid-template-columns:1fr}
+  .works{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr;align-items:stretch}
+  .step .pillar{height:3rem!important}
   .mix{grid-template-columns:1fr 1fr}
   .mix .reel{grid-column:1 / -1}
   .mix .cell{aspect-ratio:1/1}
   .strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .orb.hide-sm{display:none}
+  .orb{transform:scale(.55);opacity:.45}
+  .hero .orb{top:auto!important;bottom:-40px}
+  .portrait-stage{order:-1;max-width:300px}
+  .hero-meta{margin-top:1.5rem}
 }
 @media (max-width:480px){
   .reach{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
   .stats{grid-template-columns:1fr}
   .stats li,.stats li+li{padding:1.2rem 0 0;border-left:0;margin-top:1rem}
   .stats li+li{border-top:1px solid var(--line)}
   .mix{grid-template-columns:1fr}
   .mix .cell{aspect-ratio:4/5}
+  .badge{right:.5rem}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
+  .orb{animation:none}
   .ticker-track{animation:none;flex-wrap:wrap;justify-content:center;width:auto;gap:1rem 2rem}
   .ticker-track [aria-hidden="true"]{display:none}
   *{transition:none!important}
@@ -248,14 +324,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:.5rem 2rem;flex-wrap
     <a class="brand" href="#top">Mohan Wakchaure</a>
     <nav aria-label="Main">
       <ul>
-        <li><a href="#about">About</a></li>
         <li><a href="#work">Work</a></li>
+        <li><a href="#how">How I build</a></li>
+        <li><a href="#about">About</a></li>
         <li><a href="#experience">Experience</a></li>
         <li><a href="#passion">Passion</a></li>
-        <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
-    <a class="btn btn-dark btn-sm" href="mailto:mohanwakchaure1@gmail.com">Let's talk
+    <a class="btn btn-sage btn-sm" href="mailto:mohanwakchaure1@gmail.com">Let's talk
       <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg>
     </a>
   </div>
@@ -264,23 +340,36 @@ footer .wrap{display:flex;justify-content:space-between;gap:.5rem 2rem;flex-wrap
 <main id="main">
 
   <section class="hero" id="top">
+    <div class="orbs" aria-hidden="true">
+      <span class="orb" style="--s:140px;left:-40px;top:12%;--d:11s"></span>
+      <span class="orb c hide-sm" style="--s:54px;left:42%;top:8%;--d:7s"></span>
+      <span class="orb dk hide-sm" style="--s:90px;left:46%;bottom:6%;--d:10s"></span>
+      <span class="orb" style="--s:70px;right:4%;top:6%;--d:8s"></span>
+      <span class="orb c" style="--s:36px;right:30%;bottom:10%;--d:6s"></span>
+      <span class="orb dk" style="--s:160px;right:-60px;bottom:-30px;--d:12s"></span>
+    </div>
     <div class="wrap">
       <div>
-        <p class="tag"><i aria-hidden="true"></i>AI &amp; Automation Engineer</p>
-        <h1>Hi, I'm Mohan. I build AI that asks first.</h1>
-        <p class="lede">For 3+ years I've turned manual, compliance-sensitive work into governed LLM workflows, with guardrails, human review and audit trails. They run in daily production across 13+ teams.</p>
+        <p class="tag"><i aria-hidden="true"></i>AI &amp; Automation Engineer · Pune</p>
+        <h1>Hi, I'm Mohan. I build AI that <em>asks first.</em></h1>
+        <p class="lede">For 3+ years I've turned manual, compliance-sensitive work into LLM workflows, integrations and internal systems, with guardrails, human review and audit trails. Today I lead a team of 6 developers at a US law firm.</p>
         <div class="actions">
-          <a class="btn btn-dark" href="#work">View projects
+          <a class="btn btn-sage" href="#work">See my work
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"/></svg>
           </a>
           <a class="btn btn-ghost" href="Mohan_Wakchaure_Resume.pdf" target="_blank" rel="noopener">Download resume
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg>
           </a>
         </div>
+        <p class="hero-meta"><span><b>6</b> developers led</span><span><b>13+</b> teams served</span><span><b>1,000+</b> calls a day analysed</span></p>
       </div>
-      <figure class="portrait">
-        <img src="assets/mohan-suit.jpg" width="896" height="1195" alt="Portrait of Mohan Wakchaure in a navy suit and white shirt, smiling, with green hills behind him">
-      </figure>
+      <div class="portrait-stage">
+        <figure class="portrait">
+          <img src="assets/mohan-portrait.jpg" width="1100" height="1039" fetchpriority="high" alt="Portrait of Mohan Wakchaure smiling, wearing glasses and a black shirt">
+          <figcaption><i aria-hidden="true"></i>Open to new roles</figcaption>
+        </figure>
+        <div class="pedestal" aria-hidden="true"></div>
+      </div>
     </div>
   </section>
 
@@ -289,69 +378,274 @@ footer .wrap{display:flex;justify-content:space-between;gap:.5rem 2rem;flex-wrap
       <p>Shipped tools for teams at</p>
       <div class="ticker-mask">
         <div class="ticker-track">
-          <span>Law Offices of Mary Kennedy</span><span>Printo</span><span>Meesho</span><span>ExosphereX AI</span><span>IIT Bombay</span>
-          <span aria-hidden="true">Law Offices of Mary Kennedy</span><span aria-hidden="true">Printo</span><span aria-hidden="true">Meesho</span><span aria-hidden="true">ExosphereX AI</span><span aria-hidden="true">IIT Bombay</span>
-          <span aria-hidden="true">Law Offices of Mary Kennedy</span><span aria-hidden="true">Printo</span><span aria-hidden="true">Meesho</span><span aria-hidden="true">ExosphereX AI</span><span aria-hidden="true">IIT Bombay</span>
+          <span>Law Offices of Mary Kennedy</span><span>Printo</span><span>Meesho</span><span>IIT Bombay</span><span>Skylex Technology</span><span>ExosphereX AI</span>
+          <span aria-hidden="true">Law Offices of Mary Kennedy</span><span aria-hidden="true">Printo</span><span aria-hidden="true">Meesho</span><span aria-hidden="true">IIT Bombay</span><span aria-hidden="true">Skylex Technology</span><span aria-hidden="true">ExosphereX AI</span>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="work" style="padding-top:clamp(1rem,3vw,2rem)">
+    <div class="wrap">
+      <p class="label">(01) Featured project</p>
+      <h2>An AI tool that is not allowed to decide.</h2>
+      <div class="featured">
+        <div>
+          <div class="screen">
+            <div class="screen-bar"><i></i><i></i><i></i><span>EB-1A case evaluation · how a case moves</span></div>
+            <ol>
+              <li class="ai">AI extracts facts from the CV text</li>
+              <li>Precedent retrieved from ~300 USCIS documents</li>
+              <li class="rule">Rules engine scores each criterion</li>
+              <li class="human">A reviewer decides</li>
+            </ol>
+          </div>
+          <div class="pedestal" aria-hidden="true"></div>
+          <p class="legend"><span><i style="background:var(--amber)"></i>AI</span><span><i style="background:#58c48d"></i>Rules</span><span><i style="background:var(--sage)"></i>A person</span></p>
+        </div>
+        <div>
+          <p class="kind">Legal tech</p>
+          <h3>EB-1A case-evaluation platform</h3>
+          <p class="where">Law Offices of Mary Kennedy</p>
+          <p class="copy">An LLM was deciding legal eligibility, which is a compliance risk. I replaced that with a deterministic rules engine and mandatory human review, and limited the AI to extraction and advisory drafts.</p>
+          <p class="stack">FastAPI · Claude · OpenAI · PostgreSQL · ChromaDB · Docker · Cloud Run</p>
+          <details>
+            <summary>How it's built</summary>
+            <div class="body"><ul>
+              <li>ChromaDB retrieval grounds every suggestion and every human decision in cited precedent.</li>
+              <li>Password plus 2FA sign-in, owner, reviewer and front-desk roles, race-safe task claiming and full audit logging.</li>
+              <li>Bulk import of about 100 messy Excel leads with email and phone dedup and a mandatory dry-run preview before any write.</li>
+              <li>A Docker image per deployment, zero-downtime deploy and rollback, and Cloud Run spend cut about 77%, verified against billing.</li>
+            </ul></div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="how">
+    <div class="orbs" aria-hidden="true">
+      <span class="orb c hide-sm" style="--s:46px;left:6%;top:18%;--d:8s"></span>
+      <span class="orb dk" style="--s:120px;right:-40px;top:10%;--d:11s"></span>
+    </div>
+    <div class="wrap center">
+      <p class="label">(02) How I build</p>
+      <h2>Here's how it works.</h2>
+      <p class="copy" style="max-width:34rem;margin-top:1rem">The same four steps in every system I ship, from HR tools to call analytics.</p>
+      <ol class="steps" style="text-align:left">
+        <li class="step"><div class="note"><b>The model drafts</b>Extraction, summaries and suggestions. Never the final call.</div><div class="pillar" aria-hidden="true">1</div></li>
+        <li class="step"><div class="note"><b>Rules decide</b>Deterministic logic for anything with a compliance or money impact.</div><div class="pillar" aria-hidden="true">2</div></li>
+        <li class="step"><div class="note"><b>A person signs off</b>Approvals routed to the right reviewer, with a reason for every override.</div><div class="pillar" aria-hidden="true">3</div></li>
+        <li class="step"><div class="note"><b>Everything is audited</b>Who did what and when, with a fallback when any model or API fails.</div><div class="pillar" aria-hidden="true">4</div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="block" id="selected">
+    <div class="wrap">
+      <p class="label">(03) Selected work</p>
+      <h2>Systems running in daily use.</h2>
+      <p class="copy" style="margin-top:1rem;max-width:36rem">Client data is never shown on this page. The windows show how each system works.</p>
+
+      <h3 class="group">At the law firm <span>· Jul 2026 to present</span></h3>
+      <div class="works">
+
+        <article class="wcard">
+          <div class="screen">
+            <div class="screen-bar"><i></i><i></i><i></i><span>HRMS · a working day</span></div>
+            <ol>
+              <li>Punch in, breaks, task timer</li>
+              <li class="rule">Day status and strikes computed</li>
+              <li>Leave or overtime request</li>
+              <li class="human">Team lead approves</li>
+            </ol>
+          </div>
+          <div class="pedestal" aria-hidden="true"></div>
+          <h3>HR and compliance system</h3>
+          <p class="where">Law Offices of Mary Kennedy · main developer</p>
+          <p class="copy">Replaced 3 spreadsheets, including a 57-tab leave tracker, for about 60 staff. Migrated data reproduced 168 of 168 historical compliance counts. An MCP server lets an AI pull and summarise its reports.</p>
+          <p class="stack">FastAPI · PostgreSQL · MCP · pytest (~380 tests)</p>
+        </article>
+
+        <article class="wcard">
+          <div class="screen">
+            <div class="screen-bar"><i></i><i></i><i></i><span>CRM sync · every 2 minutes</span></div>
+            <ol>
+              <li>Calendly, Outlook, Teams, calls</li>
+              <li class="ai">Claude summarises client questions</li>
+              <li class="rule">Tasks and alerts created</li>
+              <li class="human">Staff follow up</li>
+            </ol>
+          </div>
+          <div class="pedestal" aria-hidden="true"></div>
+          <h3>CRM integrations</h3>
+          <p class="where">Law Offices of Mary Kennedy · main developer</p>
+          <p class="copy">Brings email, calls and meetings for 4,275 contacts into one CRM. Alerts on missed calls, unread client email and unassigned clients. 28,895 call records synced with no duplicates.</p>
+          <p class="stack">FastAPI · Node.js · TypeScript · Webhooks · OAuth</p>
+        </article>
+
+        <article class="wcard">
+          <div class="screen">
+            <div class="screen-bar"><i></i><i></i><i></i><span>FlintDesk · each call</span></div>
+            <ol>
+              <li>Recording synced from the phone system</li>
+              <li>Whisper transcribes it</li>
+              <li class="ai">LLM scores it against the SOP</li>
+              <li class="rule">Details filled in automatically</li>
+            </ol>
+          </div>
+          <div class="pedestal" aria-hidden="true"></div>
+          <h3>FlintDesk, AI call QA</h3>
+          <p class="where">Law Offices of Mary Kennedy · co-built</p>
+          <p class="copy">Analyses 1,000 to 1,400 front-desk calls a day. Removing manual note-taking cut call handling from 6–7 minutes to 4–5. I built the pipeline and database layer.</p>
+          <p class="stack">Whisper · Groq · Supabase · Docker</p>
+        </article>
+
+        <article class="wcard">
+          <div class="screen">
+            <div class="screen-bar"><i></i><i></i><i></i><span>Email intelligence · twice a day</span></div>
+            <ol>
+              <li>Scan 50+ Microsoft 365 mailboxes</li>
+              <li class="rule">Rule-based filtering</li>
+              <li class="ai">Summary, type and urgency</li>
+              <li class="human">Supervisor forwards or replies</li>
+            </ol>
+          </div>
+          <div class="pedestal" aria-hidden="true"></div>
+          <h3>Email-intelligence system</h3>
+          <p class="where">Law Offices of Mary Kennedy</p>
+          <p class="copy">Shows the 16-person front desk which client emails are still unanswered. Groq first, with Mistral and Gemini as failover.</p>
+          <p class="stack">Python · Flask · Microsoft Graph · Entra ID</p>
+        </article>
+
+      </div>
+
+      <h3 class="group">At Printo, as Data Analyst <span>· Mar to Jul 2026</span></h3>
+      <div class="works">
+
+        <article class="wcard">
+          <div class="screen">
+            <div class="screen-bar"><i></i><i></i><i></i><span>Launch portal · one new product</span></div>
+            <ol>
+              <li>Category, procurement, production</li>
+              <li class="rule">Next task unlocks when one is done</li>
+              <li class="rule">Vendor check picks 1 of 2 paths</li>
+              <li>"Launch complete" email to all teams</li>
+            </ol>
+          </div>
+          <div class="pedestal" aria-hidden="true"></div>
+          <h3>Product Launch Portal</h3>
+          <p class="where">Printo · 6 teams, 20 steps</p>
+          <p class="copy">Product launches slipped because handoffs were missed. The portal moves 6 teams through a 20-step launch workflow: tasks unlock in order, inventory rejections loop back, and everyone is emailed automatically.</p>
+          <p class="stack">Node.js · Express · Nodemailer · PBKDF2 sign-in</p>
+        </article>
+
+        <article class="wcard">
+          <div class="screen">
+            <div class="screen-bar"><i></i><i></i><i></i><span>Materials dashboard · 5 cities</span></div>
+            <ol>
+              <li>Stock value, active SKUs, consumption</li>
+              <li>Filter by city, category, priority</li>
+              <li>Vendor and lead time per city</li>
+              <li>Export any view to CSV</li>
+            </ol>
+          </div>
+          <div class="pedestal" aria-hidden="true"></div>
+          <h3>Materials Operations Dashboard</h3>
+          <p class="where">Printo</p>
+          <p class="copy">Material data lived in many spreadsheets. One live page now shows every material across 5 cities, with KPI cards, 6 charts and records added straight from the browser.</p>
+          <p class="stack">JavaScript · Chart.js · Supabase (PostgreSQL)</p>
+        </article>
+
+        <article class="wcard">
+          <div class="screen">
+            <div class="screen-bar"><i></i><i></i><i></i><span>Stock check · every night</span></div>
+            <ol>
+              <li>Python ETL reads 100,000+ SKU rows</li>
+              <li class="rule">Threshold check finds stock at risk</li>
+              <li>Alert on WhatsApp</li>
+              <li>Alert in Google Chat</li>
+            </ol>
+          </div>
+          <div class="pedestal" aria-hidden="true"></div>
+          <h3>Low-stock alert pipeline</h3>
+          <p class="where">Printo</p>
+          <p class="copy">Replaced a daily manual check by 3 people. No stockout alert missed since go-live.</p>
+          <p class="stack">Python · ETL · WhatsApp Business API</p>
+        </article>
+
+        <article class="wcard">
+          <div class="screen">
+            <div class="screen-bar"><i></i><i></i><i></i><span>Finance · from PDF to sheet</span></div>
+            <ol>
+              <li>Invoice or PO, digital or scanned</li>
+              <li>pdfplumber or OCR reads the text</li>
+              <li class="ai">LLM extracts the fields</li>
+              <li class="rule">Matched to the delivery challan</li>
+            </ol>
+          </div>
+          <div class="pedestal" aria-hidden="true"></div>
+          <h3>Invoice and PO extraction</h3>
+          <p class="where">Printo · for Finance and AP</p>
+          <p class="copy">Pulls fields out of invoices and purchase orders, matches them to delivery challans and flags mismatches. It removed about 45 minutes a day of manual entry.</p>
+          <p class="stack">Streamlit · Groq · pdfplumber · pytesseract</p>
+        </article>
+
       </div>
     </div>
   </section>
 
   <section class="block" id="about">
+    <div class="orbs" aria-hidden="true">
+      <span class="orb" style="--s:80px;left:2%;bottom:12%;--d:9s"></span>
+      <span class="orb c hide-sm" style="--s:40px;left:30%;top:10%;--d:7s"></span>
+    </div>
     <div class="wrap">
-      <div class="split">
-        <div>
-          <p class="label">(01) About</p>
-          <h2>I turn manual, compliance-sensitive work into AI workflows that people can trust.</h2>
+      <div class="who">
+        <div class="blob-frame">
+          <img src="assets/mohan-suit.jpg" width="896" height="1195" loading="lazy" alt="Mohan Wakchaure in a navy suit and white shirt, smiling, with green hills behind him">
+          <p class="badge"><b>3+ years</b>shipping AI to production</p>
         </div>
-        <div class="copy">
-          <p>I'm an AI and automation engineer who owns solutions end to end: requirements, build, deployment, monitoring and iteration. My work covers LLM tool calling and structured output, retrieval over vector stores, multi-provider routing with failover, and human approval steps.</p>
-          <p>My rule is simple. The model drafts, rules decide, and a person signs off. Everything leaves an audit trail.</p>
+        <div>
+          <p class="label">(04) Who I am</p>
+          <h2>I sit with the people who do the work, then automate the boring part.</h2>
+          <div class="copy">
+            <p>I'm an AI and automation engineer who owns work end to end: requirements, build, deployment, support and iteration. At a US immigration law firm I lead a team of 6 developers day to day, splitting the work across the team and making sure it ships.</p>
+            <p>Before that I was a Data Analyst at Printo and the single automation contact for 13 teams, from procurement to finance. My rule stays the same everywhere: the model drafts, rules decide, a person signs off, and everything leaves an audit trail.</p>
+          </div>
+          <ul class="chips" aria-label="Tools I use">
+            <li>Claude</li><li>OpenAI</li><li>Groq</li><li>Gemini</li><li>MCP</li><li>RAG · ChromaDB</li><li>Python</li><li>FastAPI</li><li>Node.js</li><li>TypeScript</li><li>PostgreSQL</li><li>Docker</li><li>Google Cloud</li><li>Microsoft Graph</li><li>Whisper</li><li>Playwright</li><li>Power Automate</li>
+          </ul>
         </div>
       </div>
       <ul class="stats">
-        <li><b>13+</b><span>Teams using tools I shipped</span></li>
+        <li><b>6</b><span>Developers I lead</span></li>
+        <li><b>1,000+</b><span>Calls analysed a day</span></li>
         <li><b>50+</b><span>Mailboxes scanned by AI</span></li>
-        <li><b>100K+</b><span>SKU rows checked nightly</span></li>
         <li><b>~77%</b><span>Cloud Run spend cut</span></li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="block" id="stack" style="padding-top:0">
-    <div class="wrap split">
-      <div>
-        <p class="label">(02) Stack</p>
-        <h2>The tools I reach for, day to day.</h2>
-      </div>
-      <ul class="chips">
-        <li>Anthropic Claude</li><li>Groq / Llama</li><li>Gemini</li><li>Mistral</li><li>ChromaDB</li><li>RAG</li>
-        <li>Tool calling</li><li>Python</li><li>FastAPI</li><li>Flask</li><li>PostgreSQL</li><li>SQLAlchemy</li>
-        <li>Microsoft Graph</li><li>Google Cloud Run</li><li>Cloud Build</li><li>WhatsApp Business API</li>
-        <li>Supabase</li><li>Firebase</li><li>Jira</li><li>Power BI</li>
       </ul>
     </div>
   </section>
 
   <section class="block" id="experience">
     <div class="wrap">
-      <p class="label">(03) Experience</p>
+      <p class="label">(05) Experience</p>
       <h2>Where I've been building.</h2>
       <ul class="xp">
         <li>
           <time>Jul 2026 to present</time>
           <div>
             <h3>Operations Automation Specialist <span>— Law Offices of Mary Kennedy</span></h3>
-            <p>Sole automation engineer for a US immigration law firm. I own AI tools from requirements to deployment, working directly with the CEO, the front-desk lead and previous developers.</p>
-            <small>FastAPI · Claude · ChromaDB · Cloud Run</small>
+            <p>Lead a team of 6 developers for a US immigration law firm. Main developer of the HR and compliance system and the CRM integrations, and I own AI tools from requirements to deployment, working directly with the CEO and the front-desk lead.</p>
+            <small>FastAPI · Claude · MCP · Node.js · Docker · Cloud Run</small>
           </div>
         </li>
         <li>
           <time>Mar 2026 to Jul 2026</time>
           <div>
-            <h3>Data Analyst / Automation Engineer <span>— Printo</span></h3>
-            <p>Sole AI and automation contact across 13 teams. I mapped manual processes with product, operations, procurement and finance, then shipped 6 internal tools into daily use.</p>
-            <small>Python · ETL · Groq · WhatsApp API</small>
+            <h3>Data Analyst <span>— Printo</span></h3>
+            <p>The single AI and automation contact across 13 teams. I mapped manual processes with product, operations, procurement and finance, then shipped tools into daily use: data pipelines, a materials dashboard across 5 cities, a launch portal for 6 teams and LLM invoice extraction.</p>
+            <small>Python · SQL · ETL · Supabase · Node.js · Groq · Playwright</small>
           </div>
         </li>
         <li>
@@ -365,9 +659,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:.5rem 2rem;flex-wrap
         <li>
           <time>Dec 2024 to May 2025</time>
           <div>
-            <h3>Machine Learning Intern <span>— ExosphereX AI</span></h3>
-            <p>Built and evaluated ML models for internal AI product features, and integrated the outputs into production workflows.</p>
-            <small>Python · scikit-learn</small>
+            <h3>Machine Learning Intern <span>— IIT Bombay</span></h3>
+            <p>Supported AI and LLM features in internal tools and research workflows, and built RPA workflows with Automation Anywhere.</p>
+            <small>Python · RPA</small>
           </div>
         </li>
         <li>
@@ -381,149 +675,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:.5rem 2rem;flex-wrap
         <li>
           <time>Feb 2023 to Mar 2024</time>
           <div>
-            <h3>Machine Learning Intern <span>— IIT Bombay</span></h3>
-            <p>Supported AI and LLM features in internal tools and research workflows, and built RPA workflows with Automation Anywhere.</p>
-            <small>Python · RPA</small>
+            <h3>Junior ML Engineer <span>— ExosphereX AI</span></h3>
+            <p>Built and evaluated ML models for internal AI product features, and integrated the outputs into production workflows.</p>
+            <small>Python · scikit-learn</small>
           </div>
         </li>
       </ul>
-    </div>
-  </section>
-
-  <section class="block" id="work">
-    <div class="wrap">
-      <p class="label">(04) Selected work</p>
-      <h2>A few systems I'm proud to have shipped.</h2>
-      <p class="copy" style="margin-top:1rem;max-width:36rem">All of them run in daily use. Client data is never shown on this page.</p>
-
-      <div class="work-list">
-
-        <article class="work">
-          <div class="flow">
-            <p class="flow-title">How a case moves through the system</p>
-            <ol>
-              <li class="ai">AI extracts facts from CV text</li>
-              <li>Precedent retrieved with citations</li>
-              <li class="rule">Rules engine scores the criterion</li>
-              <li class="human">A reviewer decides</li>
-            </ol>
-            <p class="flow-note">Amber dot is AI, green dot is rules, blue is a person.</p>
-          </div>
-          <div class="work-info">
-            <p class="kind">Legal tech</p>
-            <h3>EB-1A case-evaluation platform</h3>
-            <p class="where">Law Offices of Mary Kennedy</p>
-            <p class="copy">An LLM was directly deciding legal eligibility, which is a compliance risk. I replaced that with a deterministic rules engine and mandatory human review, and limited the AI to extraction and advisory drafts.</p>
-            <p class="stack">FastAPI · Claude · PostgreSQL · ChromaDB · Cloud Run</p>
-            <details>
-              <summary>How it's built</summary>
-              <div class="body"><ul>
-                <li>ChromaDB retrieval grounds every suggestion and every human decision in cited precedent.</li>
-                <li>Session auth, owner, reviewer and front-desk roles, race-safe task claiming, live scoring and full audit logging.</li>
-                <li>Bulk import of about 100 messy Excel leads with email and phone dedup and a mandatory dry-run preview before any write.</li>
-                <li>Cloud Run compute spend cut about 77%, verified against billing, with zero-downtime deploy and rollback.</li>
-              </ul></div>
-            </details>
-          </div>
-        </article>
-
-        <article class="work">
-          <div class="flow">
-            <p class="flow-title">What happens to each client email</p>
-            <ol>
-              <li>Scan 50+ Microsoft 365 mailboxes</li>
-              <li class="rule">Rule-based filtering</li>
-              <li class="ai">LLM summary, type and urgency</li>
-              <li>Twice-daily digest to the front desk</li>
-              <li class="human">Supervisor opens or forwards the original</li>
-            </ol>
-          </div>
-          <div class="work-info">
-            <p class="kind">AI productivity</p>
-            <h3>Email-intelligence system</h3>
-            <p class="where">Law Offices of Mary Kennedy</p>
-            <p class="copy">Summarizes and classifies incoming client email by type and urgency, then delivers a timezone-aware digest so the front-desk team sees what matters first.</p>
-            <p class="stack">Python · Flask · Microsoft Graph · Groq · Mistral · Gemini</p>
-            <details>
-              <summary>How it's built</summary>
-              <div class="body"><ul>
-                <li>Multi-provider LLM pipeline: Groq with Llama as primary, Mistral and Gemini as failover.</li>
-                <li>Stateless, token-based action links let supervisors view or forward the original message with no login.</li>
-                <li>A time-bound email cache, running as a Linux systemd service.</li>
-              </ul></div>
-            </details>
-          </div>
-        </article>
-
-        <article class="work">
-          <div class="flow">
-            <p class="flow-title">What runs every night</p>
-            <ol>
-              <li>Python ETL reads 100,000+ SKU rows</li>
-              <li class="rule">Threshold check finds stock at risk</li>
-              <li>Alert on WhatsApp Business API</li>
-              <li>Alert in Google Chat</li>
-            </ol>
-          </div>
-          <div class="work-info">
-            <p class="kind">Operations</p>
-            <h3>Low-stock alert pipeline</h3>
-            <p class="where">Printo</p>
-            <p class="copy">Replaced a manual daily check by three people with a nightly pipeline and real-time alerts. No stockout alert has been missed since go-live.</p>
-            <p class="stack">Python · ETL · WhatsApp Business API · MySQL · Supabase</p>
-          </div>
-        </article>
-
-        <article class="work">
-          <div class="flow">
-            <p class="flow-title">From PDF to spreadsheet</p>
-            <ol>
-              <li>Invoice or PO, digital or scanned</li>
-              <li>pdfplumber or OCR reads the text</li>
-              <li class="ai">LLM extracts structured fields</li>
-              <li class="rule">Auto-match against delivery challan</li>
-              <li>Export to Excel</li>
-            </ol>
-          </div>
-          <div class="work-info">
-            <p class="kind">Finance automation</p>
-            <h3>LLM invoice and PO extraction</h3>
-            <p class="where">Printo, for Finance and AP</p>
-            <p class="copy">A Streamlit tool that pulls fields out of invoices and purchase orders and matches them to delivery challans, cutting manual data entry.</p>
-            <p class="stack">Streamlit · Groq · pdfplumber · pytesseract · openpyxl</p>
-          </div>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <section class="block" id="more" style="padding-top:0">
-    <div class="wrap">
-      <p class="label">(05) Also shipped</p>
-      <h2>Smaller tools, same standards.</h2>
-      <div class="side">
-        <article>
-          <h3>Missed-call tracker</h3>
-          <p>Pulls and dedupes call records from a telephony API, reconciles them against a live sheet, and sends twice-daily prioritized callback digests. My audit tooling traced a recurring trigger failure to a Google Sheets row-group-depth limit.</p>
-          <small>Apps Script · Vitel API · Google Sheets</small>
-        </article>
-        <article>
-          <h3>Timekeeping summaries</h3>
-          <p>An LLM condenses daily task logs into completed, pending and carried-over summaries. It falls back to rules on any API error, and billable hours always come from database totals, never from model output.</p>
-          <small>FastAPI · SQLite · Cloud Run · Gemini</small>
-        </article>
-        <article>
-          <h3>Approval routing and material classification</h3>
-          <p>Human-in-the-loop approval email workflows, plus a Firebase-backed classification and inventory tool used by about 10 procurement and operations people.</p>
-          <small>Python · Firebase · Firestore</small>
-        </article>
-        <article>
-          <h3>Jira and Slack automation</h3>
-          <p>An auto-response bot, round-robin and shift-based ticket routing, and automated acknowledgements, plus SLA trackers the procurement review adopted.</p>
-          <small>Jira · Slack · SQL · Power BI</small>
-        </article>
-      </div>
     </div>
   </section>
 
@@ -542,7 +699,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:.5rem 2rem;flex-wrap
                   Keep the .ctrl block; delete the data-act="sound" button if the clip has no sound.
            Photo: copy a <figure class="cell"> block, put the file in assets/ and update src and alt. -->
 
-      <!-- Featured ride, with sound -->
       <div class="reel" style="--ar:1024/448">
         <video muted loop playsinline preload="metadata" poster="assets/ride-poster.jpg" width="1024" height="448" aria-label="Mohan on his motorcycle beside a river and a stone bridge">
           <source src="assets/ride.mp4?v=4" type="video/mp4">
@@ -555,7 +711,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:.5rem 2rem;flex-wrap
       </div>
       <p class="reel-hint">Starts muted, because browsers block autoplay with sound. Press Sound to turn it on.</p>
 
-      <!-- POV ride + two photos -->
       <div class="mix">
         <div class="reel" style="--ar:854/480">
           <video muted loop playsinline preload="none" poster="assets/pov-poster.jpg" width="854" height="480" aria-label="Handlebar view of a ride down an empty country road">
@@ -570,7 +725,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:.5rem 2rem;flex-wrap
         <figure class="cell"><img src="assets/ride-portrait.jpg" width="900" height="1200" loading="lazy" alt="A rider in a black hoodie and cap walking toward a parked motorcycle with its lights on, under a stormy sky"></figure>
       </div>
 
-      <!-- Portrait strip: two photos, two short clips -->
       <div class="strip">
         <figure class="cell"><img src="assets/chai.jpg" width="720" height="1280" loading="lazy" alt="A motorcycle helmet with a Bluetooth headset on a cafe table beside a glass of masala chai"></figure>
         <figure class="cell"><img src="assets/elevator.jpg" width="720" height="1280" loading="lazy" alt="A rider in a full-face helmet and riding jacket taking a mirror selfie in an elevator"></figure>
@@ -603,19 +757,19 @@ footer .wrap{display:flex;justify-content:space-between;gap:.5rem 2rem;flex-wrap
       <div class="faq">
         <details>
           <summary>What kind of role are you looking for?</summary>
-          <div class="body"><p>AI and automation engineer roles with a focus on GenAI and agentic systems. I'm based in Pune and open to remote work or relocation across India.</p></div>
+          <div class="body"><p>AI and automation engineering, forward deployed and integration roles, with a focus on GenAI and agentic systems. I'm based in Pune and open to remote work or relocating for the right role.</p></div>
         </details>
         <details>
           <summary>Do you let AI make decisions on its own?</summary>
           <div class="body"><p>Not in compliance-sensitive work. My pattern is that the model drafts, rules decide and a person signs off, with every step audited. In the EB-1A tool I replaced an AI-decides pipeline with a rules engine and mandatory human review.</p></div>
         </details>
         <details>
-          <summary>Can you own a project end to end?</summary>
-          <div class="body"><p>Yes. At the law firm and at Printo I was the sole automation engineer, covering requirements, build, deployment, monitoring and iteration, and working directly with the people who use the tools.</p></div>
+          <summary>Can you own a project end to end and lead a team?</summary>
+          <div class="body"><p>Yes. At the law firm 6 developers report to me daily: I take the work from our manager, split it across the team and make sure it ships, while staying the main developer on the HR system and the CRM integrations. At Printo, as a Data Analyst, I was the single automation contact for 13 teams, covering requirements, build, deployment and support.</p></div>
         </details>
         <details>
           <summary>How do you keep AI systems reliable and affordable?</summary>
-          <div class="body"><p>Every LLM call has a fallback: provider failover, or a deterministic rule-based path on any error. I deploy with zero-downtime rollouts and watch cost. Cutting Cloud Run compute spend by about 77% was verified against billing.</p></div>
+          <div class="body"><p>Every LLM call has a fallback: provider failover, or a deterministic rule-based path on any error. I ship a Docker image per deployment with zero-downtime rollouts and rollback, track cost per call, and cut Cloud Run compute spend by about 77%, verified against billing.</p></div>
         </details>
       </div>
     </div>
@@ -624,19 +778,28 @@ footer .wrap{display:flex;justify-content:space-between;gap:.5rem 2rem;flex-wrap
   <section class="block" id="contact" style="padding-top:0">
     <div class="wrap">
       <div class="cta">
-        <h2>Have a manual process that follows a pattern?</h2>
-        <p>Send it over. I'll tell you what can be automated, what still needs a person, and how to keep an audit trail either way.</p>
-        <div class="actions">
-          <a class="btn btn-light" href="mailto:mohanwakchaure1@gmail.com">Email me
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg>
-          </a>
-          <a class="btn btn-outline-light" href="Mohan_Wakchaure_Resume.pdf" target="_blank" rel="noopener">Download resume</a>
+        <div class="orbs" aria-hidden="true">
+          <span class="orb" style="--s:90px;left:-20px;top:20%;--d:9s"></span>
+          <span class="orb c hide-sm" style="--s:42px;right:12%;top:14%;--d:7s"></span>
+          <span class="orb dk" style="--s:130px;right:-40px;bottom:-30px;--d:11s"></span>
         </div>
-        <div class="reach">
-          <div><span>Email</span><a href="mailto:mohanwakchaure1@gmail.com">mohanwakchaure1@gmail.com</a></div>
-          <div><span>Phone</span><a href="tel:+918805548797">+91 88055 48797</a></div>
-          <div><span>LinkedIn</span><a href="https://www.linkedin.com/in/mohan-wakchaure-994b1a224" target="_blank" rel="noopener">mohan-wakchaure-994b1a224</a></div>
-          <div><span>GitHub</span><a href="https://github.com/mohanwakchaure" target="_blank" rel="noopener">github.com/mohanwakchaure</a></div>
+        <div class="inner">
+          <p class="label">(08) Contact</p>
+          <h2>Let's make it happen.</h2>
+          <p>Have a manual process that follows a pattern? Send it over. I'll tell you what can be automated, what still needs a person, and how to keep an audit trail either way.</p>
+          <div class="actions">
+            <a class="btn btn-sage" href="mailto:mohanwakchaure1@gmail.com">Email me
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="Mohan_Wakchaure_Resume.pdf" target="_blank" rel="noopener">Download resume</a>
+          </div>
+          <div class="pedestal" aria-hidden="true"></div>
+          <div class="reach">
+            <div><span>Email</span><a href="mailto:mohanwakchaure1@gmail.com">mohanwakchaure1@gmail.com</a></div>
+            <div><span>Phone</span><a href="tel:+918805548797">+91 88055 48797</a></div>
+            <div><span>LinkedIn</span><a href="https://www.linkedin.com/in/mohan-wakchaure-994b1a224" target="_blank" rel="noopener">mohan-wakchaure-994b1a224</a></div>
+            <div><span>GitHub</span><a href="https://github.com/mohanwakchaure" target="_blank" rel="noopener">github.com/mohanwakchaure</a></div>
+          </div>
         </div>
       </div>
     </div>
